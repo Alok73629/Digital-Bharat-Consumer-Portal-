@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Bharat Consumer Portal — Fixed</title>
+  <meta name="description" content="Digital Bharat Consumer Portal — Income tax & GST tools, bilingual, charts, videos."/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{
+      --gov-blue:#002c57;
+      --accent:#ff9933;
+      --muted:#475569;
+      --card-bg:#ffffff;
+      --panel-bg:#f5f8fb;
+      --gold:#d4af37;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      font-family:'Poppins',Inter,Arial,sans-serif;
+      background:var(--panel-bg);
+      color:#072033;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* HEADER */
+    header{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:14px 28px;
+      border-bottom:3px solid rgba(0,44,87,0.08);
+      background:linear-gradient(180deg,#ffffff,#fbfeff);
+      position:sticky;
+      top:0;
+      z-index:50;
+      box-shadow: 0 2px 8px rgba(6,30,50,0.03);
+    }
+    .emblem-wrap{ width:76px; height:76px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .title-wrap{ flex:1; min-width:0; }
+    h1{ margin:0; font-size:20px; font-weight:800; color:var(--gov-blue); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    p.subtitle{ margin:4px 0 0 0; color:var(--muted); font-weight:600; font-size:13px; }
+
+    .controls{ display:flex; gap:8px; align-items:center; }
+    .controls button{ padding:8px 10px; border-radius:8px; border:1px solid rgba(0,0,0,0.06); background:#fff; cursor:pointer; font-weight:700; font-size:13px; }
+    .small{ font-size:13px; color:var(--muted); }
+
+    .govbar{ text-align:center; background:var(--gov-blue); color:#fff; padding:6px; font-weight:700; }
+     <!-- ░░ CAROUSEL CSS ░░ -->
+
+    /* LAYOUT */
+    main{
+      max-width:1200px;
+      margin:18px auto;
+      padding:12px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+    }
+
+    /* CARD */
+    .card{
+      background:var(--card-bg);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 8px 30px rgba(6,30,50,0.06);
+    }
+
+    h2{ color:var(--gov-blue); margin:0 0 10px 0; font-weight:800; }
+    h3{ color:var(--gov-blue); margin:0 0 8px 0; font-weight:800; font-size:18px; }
+
+    label{ display:block; margin-top:10px; color:var(--muted); font-weight:700; font-size:13px; }
+    input[type=number], select, button, input[type=text], textarea{
+      width:100%;
+      padding:10px;
+      border-radius:10px;
+      border:1px solid #e6eef8;
+      margin-top:8px;
+      font-size:15px;
+      box-sizing:border-box;
+      background:#fff;
+    }
+    textarea{ resize:vertical; min-height:96px; font-family:inherit; }
+
+    .controls-row{ display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap; }
+    .primary{ background:var(--gov-blue); color:#fff; border:none; padding:10px 12px; border-radius:10px; cursor:pointer; font-weight:800; }
+    .secondary{ background:#fff; color:var(--gov-blue); border:1px solid #d6e6fb; font-weight:800; padding:10px; border-radius:10px; cursor:pointer; }
+
+    .badge{ display:inline-block; padding:6px 8px; border-radius:8px; background:#fff; border:1px solid #eef6ff; font-weight:700; }
+    .table-modern{ width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+    .table-modern th{ background:linear-gradient(90deg,var(--gov-blue),#0b63b7); color:white; padding:10px; text-align:left; }
+    .table-modern td{ padding:12px; border-bottom:1px solid #eef6ff; background:#fff; vertical-align:top; }
+    .table-modern tr:nth-child(even) td{ background:#fbfdff; }
+
+    /* VIDEO GRID */
+    .video-container{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:12px;
+    }
+    .video-card{ background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 6px 18px rgba(6,30,50,0.04); cursor:pointer; display:flex; flex-direction:column; text-decoration:none; color:inherit; padding:0; }
+    .video-card img{ width:100%; height:140px; object-fit:cover; display:block; }
+    .video-card p{ margin:10px; font-weight:700; font-size:14px; color:#05233b; }
+
+    /* LINKS */
+    .links-dark{
+      background:#f8fafc;
+      color:#072033;
+      padding:14px;
+      border-radius:12px;
+      margin-top:12px;
+      border:1px solid #e5e7eb;
+    }
+    .links-dark a{
+      color:#0b63b7;
+      text-decoration:none;
+      display:block;
+      margin:8px 0;
+      font-weight:700;
+    }
+
+    /* CHARTS */
+    .charts-row{ display:flex; gap:12px; align-items:stretch; flex-wrap:wrap; margin-top:12px; }
+    .chart-box{ flex:1; background:#fff; padding:12px; border-radius:8px; box-shadow:0 6px 18px rgba(6,30,50,0.04); min-width:280px; }
+
+    footer{ max-width:1200px; margin:18px auto; color:#334; padding:18px; text-align:center; font-size:14px; }
+
+    /* RESPONSIVE / DESKTOP */
+    @media(min-width:1000px){
+      main { grid-template-columns: 2fr 1fr; align-items:start; }
+      .video-container{ grid-template-columns: repeat(3, 1fr); }
+      header{ padding:18px 36px; }
+    }
+
+    @media(max-width:999px){
+      main { grid-template-columns: 1fr; }
+      .video-container{ grid-template-columns: repeat(2, 1fr); }
+      .controls-row{ justify-content:flex-start; }
+    }
+
+    @media(max-width:700px){
+      .video-container{ grid-template-columns:1fr; }
+      header{ padding:10px; }
+      h1{ font-size:18px; }
+    }
+
+    /* Misc small fixes */
+    .video-body{ padding:10px; }
+    .video-title{ font-weight:700; font-size:14px; color:#05233b; }
+    .video-source{ font-size:12px; color:var(--muted); margin-top:6px; }
+    .result .small{ margin-top:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="emblem-wrap" aria-hidden="true" title="Portal Logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/120px-Emblem_of_India.svg.png" style="width:72px;height:72px;border-radius:12px;object-fit:contain;">
+    </div>
+
+    <div style="width:72px;height:72px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/46/Make_In_India.png/250px-Make_In_India.png" style="width:72px;height:72px;border-radius:12px;object-fit:contain;">
+    </div>
+
+    <div class="title-wrap">
+      <h1 id="siteTitle">Digital Bharat Consumer Portal</h1>
+      <p class="subtitle" id="siteSubtitle">Government of India — Consumer Assistance (Tax & GST)</p>
+    </div>
+
+    <div class="controls" role="group" aria-label="Language & controls">
+      <div class="small" id="langLabel">Language</div>
+      <button id="btnEn">English</button>
+      <button id="btnHi">हिन्दी</button>
+    </div>
+  </header>
+
+  <div class="govbar" id="govbarText">Bharat Sarkar | Government of India | भारत सरकार</div>
+
+<!-- ✅ CAROUSEL START -->
+<style>
+.carousel {
+  position: relative;
+  max-width: 650px;   /* Smaller carousel width */
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 240px;        /* Reduced image height */
+  object-fit: cover;    /* Crop nicely */
+  display: block;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Buttons */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #003399;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.prev:hover, .next:hover {
+  opacity: 1;
+}
+</style>
+
+<div class="carousel">
+  <button class="prev">&#10094;</button>
+
+  <div class="carousel-track">
+
+      <div class="slide">
+        <a href="https://www.digitalindia.gov.in/" target="_blank" rel="noopener noreferrer">
+          <img src="https://img-cdn.publive.online/fit-in/640x430/filters:format(webp)/tice-news-prod/media/media_files/DTes40Of1vJWzE921tob.png" alt="Digital India Mission">
+        </a>
+      </div>
+
+      <div class="slide">
+        <a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener noreferrer">
+          <img src="https://aatmnirbharsena.org/blog/wp-content/uploads/2020/11/Startup-India-Scheme.jpg" alt="Startup India">
+        </a>
+      </div>
+
+      <div class="slide">
+        <a href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer">
+          <img src="https://currentaffairs.adda247.com/wp-content/uploads/multisite/sites/5/2023/07/10193851/scheme.jpg" alt="National Portal of India">
+        </a>
+      </div>
+
+  </div>
+
+  <button class="next">&#10095;</button>
+</div>
+
+<script>
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+const track = document.querySelector(".carousel-track");
+
+function showSlide(i) {
+  index = (i + slides.length) % slides.length;
+  track.style.transform = `translateX(-${index * 100}%)`;
+}
+
+document.querySelector(".next").onclick = () => showSlide(index + 1);
+document.querySelector(".prev").onclick = () => showSlide(index - 1);
+
+// Auto slide every 4 seconds
+setInterval(() => showSlide(index + 1), 4000);
+</script>
+<!-- ✅ CAROUSEL END -->
+
+
+  <!-- Single MAIN container (fixed duplicate/main tag issue) -->
+  <main>
+    <!-- LEFT: main tools and content -->
+    <section class="card" aria-labelledby="taxHeading" style="grid-column:1">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 id="taxHeading">Income Tax — New Regime (Simplified)</h2>
+          <div class="small">No tax for income up to ₹12 lakh (after deductions)</div>
+        </div>
+        <div style="min-width:180px;text-align:right" class="small">Prototype — check official site for exact rules</div>
+      </div>
+
+      <label for="income">Annual Income (₹)</label>
+      <input id="income" type="number" min="0" value="1000000" placeholder="Enter annual income">
+
+      <h3 style="margin-top:16px">Deductions (Optional)</h3>
+      <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+        <div>
+          <label>Section 80C (₹)</label>
+          <input id="ded80C" type="number" min="0" value="0" placeholder="Max ₹1,50,000">
+        </div>
+        <div>
+          <label>Section 80D (₹)</label>
+          <input id="ded80D" type="number" min="0" value="0" placeholder="Health insurance deduction">
+        </div>
+        <div>
+          <label>Other Deductions (₹)</label>
+          <input id="dedOther" type="number" min="0" value="0" placeholder="Other eligible deductions">
+        </div>
+      </div>
+
+      <div style="margin-top:8px" class="small">
+        <strong>Total Deductions:</strong> <span id="deductionTotal">₹0</span>
+      </div>
+
+      <label style="margin-top:12px">Cess (%) — optional</label>
+      <input id="cessInput" type="number" min="0" max="10" value="0" placeholder="Enter cess percent">
+
+      <div class="controls-row" style="margin-top:12px">
+        <button class="primary" id="calcTaxBtn">Calculate</button>
+        <button class="secondary" id="resetTaxBtn">Reset</button>
+        <div style="margin-left:auto" class="badge" id="effectiveBadge">Effective Rate: —</div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:12px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:280px">
+          <table class="table-modern" aria-label="Tax table">
+            <thead><tr><th>New Regime (2025)</th><th>Tax Payable</th></tr></thead>
+            <tbody>
+              <tr><td>Taxable Income</td><td id="taxableIncomeCell">—</td></tr>
+              <tr><td>Tax Payable</td><td id="taxCell">—</td></tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:12px" class="small">
+            <strong>Note:</strong> Income up to ₹12 lakh (after deductions) is exempt. Optional cess can be added manually.
+          </div>
+        </div>
+
+        <div class="chart-box" style="flex:1;min-width:280px">
+          <div class="small">Tax Visualization</div>
+          <canvas id="taxBar" aria-label="Tax bar chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- GST section (left column as well) -->
+    <section class="card" style="grid-column:1">
+      <h2>GST → MRP Calculator</h2>
+      <div class="small">Choose a category to auto-fill a typical GST rate, or enter GST manually.</div>
+
+      <label>Product Category</label>
+      <select id="category">
+        <option value="5">Essentials — Food, medicines (5%)</option>
+        <option value="12">Services — Repair, Hotel (12%)</option>
+        <option value="18">Electronics — Phones, TV (18%)</option>
+        <option value="28">Luxury — Cars, Perfumes (28%)</option>
+        <option value="other">Other — enter GST manually</option>
+      </select>
+
+      <label>Base Price / Old Price (₹)</label>
+      <input id="basePrice" type="number" min="0" value="120" placeholder="Enter base price / old price">
+
+      <label>MRP (if reversing) (₹)</label>
+      <input id="mrpInput" type="number" min="0" value="" placeholder="Enter MRP to reverse (use Reverse button)">
+
+      <label>GST Rate (%)</label>
+      <input id="gstRate" type="number" min="0" value="5" placeholder="GST rate (%)">
+
+      <div class="controls-row">
+        <button class="primary" id="calcGstBtn">Calculate MRP</button>
+        <button class="secondary" id="reverseGstBtn">Reverse MRP → Base</button>
+        <div style="margin-left:auto" class="badge" id="gstBadge">Category Rate</div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:12px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:280px">
+          <table class="table-modern" aria-label="GST category table">
+            <thead><tr><th>Category</th><th>Examples</th><th>GST %</th></tr></thead>
+            <tbody id="categoryTableBody">
+              <tr><td>Essentials</td><td>Food, medicines</td><td>5%</td></tr>
+              <tr><td>Services</td><td>Hotel, repair</td><td>12%</td></tr>
+              <tr><td>Electronics</td><td>Phones, TV</td><td>18%</td></tr>
+              <tr><td>Luxury</td><td>Cars, perfumes</td><td>28%</td></tr>
+            </tbody>
+          </table>
+
+          <div class="result" id="gstResult">
+            <div id="gstResultText" class="small">Select a category and click Calculate MRP.</div>
+            <div id="gstResultValue" style="margin-top:8px;font-weight:700"></div>
+
+            <div style="margin-top:10px" class="small">
+              <strong>Debug table values:</strong>
+              <div>GST Used: <span id="tableGstRate">—</span></div>
+              <div>Base / Result: <span id="tableGstResult">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="width:420px">
+          <div class="chart-box">
+            <div class="small">GST vs Base Price (static bar)</div>
+            <canvas id="gstBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS (left column) -->
+    <section id="videos" class="card" style="grid-column:1">
+      <h2>Videos & Explain</h2>
+      <div class="video-container">
+        <a class="video-card" href="https://www.youtube.com/watch?v=MQpbxF_RngI" target="_blank">
+          <img src="https://img.youtube.com/vi/MQpbxF_RngI/hqdefault.jpg" alt="Video 1 Thumbnail">
+          <p>Income Tax Explained Simply</p>
+        </a>
+
+        <a class="video-card" href="https://www.youtube.com/watch?v=-VI5PTPq6Z0" target="_blank">
+          <img src="https://img.youtube.com/vi/-VI5PTPq6Z0/hqdefault.jpg" alt="Video 2 Thumbnail">
+          <p>Digital India Initiative Overview</p>
+        </a>
+
+        <a class="video-card" href="https://www.youtube.com/watch?v=SNpjZ_wW7lQ" target="_blank">
+          <img src="https://img.youtube.com/vi/SNpjZ_wW7lQ/hqdefault.jpg" alt="Video 3 Thumbnail">
+          <p>Consumer Right Awareness</p>
+        </a>
+
+        <a class="video-card" href="https://www.youtube.com/watch?v=NhFLj8PK36w" target="_blank">
+          <img src="https://img.youtube.com/vi/NhFLj8PK36w/hqdefault.jpg" alt="Video 4 Thumbnail">
+          <p>How to File GST Returns Online</p>
+        </a>
+
+        <a class="video-card" href="https://www.youtube.com/watch?v=oiqkkoypU8U" target="_blank">
+          <img src="https://img.youtube.com/vi/oiqkkoypU8U/hqdefault.jpg" alt="Video 5 Thumbnail">
+          <p>Understanding GST in India</p>
+        </a>
+<!-- ADD THIS BELOW THE VIDEO GRID -->
+<div class="card" style="margin-top:16px; background:#fff;">
+</div>
+
+
+<!--India Economy & Participation-->
+ <h3 style="margin-top:12px">India Economy & Participation</h3>
+      <div class="small">Below charts show sample data. Replace with official datasets for accurate reporting.</div>
+
+      <div class="charts-row" style="margin-top:12px">
+        <div class="chart-box">
+          <div class="small">Economy change due to tax / GST reforms (sample)</div>
+          <canvas id="economyImpact"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="small">Filer Participation (GST vs Income Tax)</div>
+          <canvas id="participationBar"></canvas>
+      </div>
+    </section>
+
+    <!-- RIGHT: aside (sidebar) -->
+    <aside class="card" aria-labelledby="sidebarHeading" style="grid-column:2">
+      <h2 id="sidebarHeading">Tax Slabs & GST Info</h2>
+
+      <strong>Old Regime</strong>
+      <table style="width:100%;margin-top:8px" class="small">
+        <tr><td>Up to ₹2,50,000</td><td>0%</td></tr>
+        <tr><td>₹2,50,001 – ₹5,00,000</td><td>5%</td></tr>
+        <tr><td>₹5,00,001 – ₹10,00,000</td><td>20%</td></tr>
+        <tr><td>Above ₹10,00,000</td><td>30%</td></tr>
+      </table>
+
+      <strong style="display:block;margin-top:12px">New Regime</strong>
+      <table style="width:100%;margin-top:8px" class="small">
+        <tr><td>Up to ₹3,00,000</td><td>0%</td></tr>
+        <tr><td>₹3,00,001 – ₹6,00,000</td><td>5%</td></tr>
+        <tr><td>₹6,00,001 – ₹9,00,000</td><td>10%</td></tr>
+        <tr><td>₹9,00,001 – ₹12,00,000</td><td>15%</td></tr>
+        <tr><td>₹12,00,001 – ₹15,00,000</td><td>20%</td></tr>
+        <tr><td>Above ₹15,00,000</td><td>30%</td></tr>
+      </table>
+
+     
+        </div>
+      </div>
+
+      <h3 style="margin-top:12px">Useful Links</h3>
+      <div class="links-dark" id="usefulLinks">
+        <a href="https://www.incometax.gov.in/" target="_blank">Income Tax Department</a>
+        <a href="https://www.gst.gov.in/" target="_blank">GST Portal</a>
+        <a href="https://www.mygov.in/" target="_blank">MyGov India</a>
+        <a href="https://www.digitalindia.gov.in/" target="_blank">Digital India</a>
+      </div>
+
+      <h3 style="margin-top:12px">Useful Documents</h3>
+      <div class="links-dark" id="usefulDocs">
+        <a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:95dc9309-ab42-4ce5-b01e-1e7f6d03a34e" target="_blank">📘 Income Tax Return (ITR-1 Sahaj) Form — PDF</a>
+        <a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:21a4b2c1-29bd-4305-b32d-1a30b3f3f9d8" target="_blank">📄 Income Tax Act, 1961 — Official PDF</a>
+        <a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:116b87e1-f346-44ff-8644-5f0fcaf5cd9b" target="_blank">📘 CGST Act — Full Text (PDF)</a>
+        <a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:870caa86-0f8e-4f72-aa59-3aa9e0b447d7" target="_blank">📘 IGST Act — Full Text (PDF)</a>
+        <a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:c1a91835-9303-4274-9ac2-f35df0d65653" target="_blank">📘 UTGST Act — Full Text (PDF)</a>
+        <a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:055d7679-f86d-4d1b-a2f5-50cc96a7de01" target="_blank">📄 Latest GST Notifications — CBIC (PDF)</a>
+        <a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:666f80ef-5f0e-4c9a-8110-c559448cb5db" target="_blank">🌐 GST Laws — Official Portal (Downloads)</a>
+      </div>
+    </aside>
+
+    <!-- Feedback row (full width) -->
+  <!-- Feedback row (full width) -->
+<section class="card" style="grid-column:1 / -1" id="feedbackSection">
+  <h2>Feedback & Suggestions</h2>
+  <p class="small">We value your feedback. Please share your thoughts or report any issue to help improve the Digital Bharat Consumer Portal.</p>
+
+  <form id="feedbackForm" style="margin-top:12px">
+    
+    <label for="fbName">Name</label>
+    <input type="text" id="fbName" name="fbName" placeholder="Enter your name">
+
+    <label for="fbEmail">Email (optional)</label>
+    <input type="text" id="fbEmail" name="fbEmail" placeholder="Enter your email">
+
+    <label for="fbMessage">Your Feedback</label>
+    <textarea id="fbMessage" name="fbMessage" rows="4" placeholder="Enter your comments here..."></textarea>
+
+    <div class="controls-row">
+      <button type="submit" class="primary">Submit Feedback</button>
+      <button type="reset" class="secondary">Clear</button>
+    </div>
+  </form>
+
+  <div id="fbThanks" class="small" style="margin-top:10px;display:none;color:green;font-weight:700">
+    ✅ Thank you for your feedback! We appreciate your input.
+  </div>
+</section>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbwlbvFUafi5MTD3qxUmETm03Tg3c9f5vhTNOgVwu5QKviMfqW2c-XHafGnKYoMkQk1R6g/exec";
+
+document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("fbName").value,
+    email: document.getElementById("fbEmail").value,
+    message: document.getElementById("fbMessage").value
+  };
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: JSON.stringify(data),
+    headers: { 
+      "Content-Type": "application/json"
+    }
+  })
+  .then(response => {
+    document.getElementById("fbThanks").style.display = "block";
+    document.getElementById("feedbackForm").reset();
+  })
+  .catch(error => alert("✖ Error: " + error.message));
+});
+</script>
+
+  </main>
+
+  <footer>
+    <div class="small">© 2025 Digital Bharat Consumer Portal — Prototype. Built by <strong>Alok Kumar Bhadani</strong></div>
+  </footer>
+
+  <script>
+    // ------------------ Utilities ------------------
+    function toINR(x){
+      const n = Number(x);
+      if(isNaN(n)) return '₹0';
+      return '₹' + n.toLocaleString('en-IN',{maximumFractionDigits:2});
+    }
+    function round(x){ return Math.round(x); }
+
+    // ------------------ TAX (New Regime with deductions) ------------------
+    function calcNewTax(income, totalDeduction, cessPercent){
+      const taxable = Math.max(0, income - totalDeduction);
+      let tax = 0;
+      // simplified new regime bands used in original widget
+      if (taxable <= 1200000) {
+        tax = 0;
+      } else if (taxable <= 1500000) {
+        tax = (taxable - 1200000) * 0.20;
+      } else {
+        tax = (300000 * 0.20) + ((taxable - 1500000) * 0.30);
+      }
+      if (cessPercent && cessPercent > 0) {
+        tax += tax * (cessPercent / 100);
+      }
+      return {taxable: round(taxable), tax: round(tax)};
+    }
+
+    // ------------------ Charts (single init, only canvases that exist) ------------------
+    let taxBarChart, gstBarChart, economyImpactChart, participationChart;
+    function initCharts(){
+      // taxBar: single bar showing computed tax
+      const tctx = document.getElementById('taxBar').getContext('2d');
+      taxBarChart = new Chart(tctx, {
+        type:'bar', data:{ labels:['Tax Payable'], datasets:[{ label:'₹', data:[0], backgroundColor:['rgba(2,99,172,0.85)'] }]}, options:{responsive:true, plugins:{legend:{display:false}}}
+      });
+
+      // gstBarChart
+      const gctx = document.getElementById('gstBarChart').getContext('2d');
+      gstBarChart = new Chart(gctx, {
+        type:'bar', data:{ labels:['Base Price','GST Amount','Final MRP'], datasets:[{ label:'₹', data:[0,0,0] }] }, options:{responsive:true, plugins:{legend:{display:false}}}
+      });
+
+      // economyImpact (sample line)
+      const ectx = document.getElementById('economyImpact').getContext('2d');
+      economyImpactChart = new Chart(ectx, {
+        type:'line', data:{ labels:['2016','2017','2018','2019','2020','2021','2022','2023'], datasets:[{ label:'Tax Revenue (₹ lakh crore)', data:[10,11.5,12.4,13.2,12.0,13.8,15.1,16.2], fill:true, tension:0.25 }]}, options:{responsive:true, plugins:{legend:{display:false}}}
+      });
+
+      // participationBar
+      const pctx = document.getElementById('participationBar').getContext('2d');
+      participationChart = new Chart(pctx, {
+        type:'bar', data:{ labels:['2018','2019','2020','2021','2022','2023'], datasets:[ { label:'GST Filers (crore)', data:[1.2,1.4,1.5,1.7,1.9,2.2] }, { label:'Income Tax Filers (crore)', data:[6.5,7.2,7.8,8.3,8.9,9.7] } ]}, options:{responsive:true, plugins:{legend:{position:'bottom'}}}
+      });
+    }
+    initCharts();
+
+    // Deduction live update (works with the inputs present)
+    function updateDeductionTotal(){
+      const d1 = Number(document.getElementById('ded80C').value) || 0;
+      const d2 = Number(document.getElementById('ded80D').value) || 0;
+      const d3 = Number(document.getElementById('dedOther').value) || 0;
+      const total = d1 + d2 + d3;
+      document.getElementById('deductionTotal').innerText = toINR(total);
+      return total;
+    }
+    document.querySelectorAll('#ded80C,#ded80D,#dedOther').forEach(el=>{ el.addEventListener('input', updateDeductionTotal); });
+
+    // Calculate tax button (wired to the new-regime function above)
+    document.getElementById('calcTaxBtn').addEventListener('click', ()=>{
+      const income = Number(document.getElementById('income').value || 0);
+      const cess = Number(document.getElementById('cessInput').value || 0);
+      const totalDed = updateDeductionTotal();
+      if(isNaN(income) || income <= 0){ alert('Please enter a valid income'); return; }
+      const result = calcNewTax(income, totalDed, cess);
+      document.getElementById('taxCell').innerText = toINR(result.tax);
+      document.getElementById('taxableIncomeCell').innerText = toINR(result.taxable);
+      const eff = ((result.tax) / Math.max(1, income)) * 100;
+      document.getElementById('effectiveBadge').innerText = 'Effective Rate: ' + eff.toFixed(2) + '%';
+
+      // update taxBarChart
+      taxBarChart.data.datasets[0].data = [result.tax];
+      taxBarChart.update();
+    });
+
+    // Reset
+    document.getElementById('resetTaxBtn').addEventListener('click', ()=>{
+      ['income','ded80C','ded80D','dedOther','cessInput'].forEach(id=>document.getElementById(id).value=0);
+      document.getElementById('deductionTotal').innerText = '₹0';
+      document.getElementById('taxableIncomeCell').innerText = '—';
+      document.getElementById('taxCell').innerText = '—';
+      document.getElementById('effectiveBadge').innerText = 'Effective Rate: —';
+      taxBarChart.data.datasets[0].data = [0]; taxBarChart.update();
+    });
+
+    // ------- GST wiring (consolidated & robust) -------
+    const categoryMap = { '5':5, '12':12, '18':18, '28':28 };
+    const categoryEl = document.getElementById('category');
+    const gstRateEl = document.getElementById('gstRate');
+    const baseEl = document.getElementById('basePrice');
+    const mrpEl = document.getElementById('mrpInput');
+
+    function setCategoryDefaults(){
+      const v = categoryEl.value;
+      if(v in categoryMap) gstRateEl.value = categoryMap[v];
+      else gstRateEl.value = '';
+      document.getElementById('gstBadge').innerText = categoryEl.options[categoryEl.selectedIndex].text;
+    }
+    categoryEl.addEventListener('change', setCategoryDefaults);
+    setCategoryDefaults();
+
+    document.getElementById('calcGstBtn').addEventListener('click', ()=>{
+      const base = Number(baseEl.value || 0);
+      let gst = Number(gstRateEl.value || 0);
+      if(isNaN(base) || base <= 0){ alert('Please enter a valid base price'); return; }
+      if(isNaN(gst) || gst < 0) gst = 0;
+      const gstAmt = base * gst / 100;
+      const newMrp = base + gstAmt;
+      document.getElementById('tableGstRate').innerText = gst + '%';
+      document.getElementById('tableGstResult').innerText = toINR(newMrp.toFixed(2));
+      document.getElementById('gstResultValue').innerText = 'New MRP (incl. GST): ' + toINR(newMrp.toFixed(2)) + ' (' + toINR(gstAmt.toFixed(2)) + ' GST)';
+      gstBarChart.data.datasets[0].data = [ Number(base), Number(gstAmt), Number(newMrp) ]; gstBarChart.update();
+    });
+
+    document.getElementById('reverseGstBtn').addEventListener('click', ()=>{
+      let mrp = Number(mrpEl.value || 0);
+      let gst = Number(gstRateEl.value || 0);
+      if(isNaN(mrp) || mrp <= 0){ alert('Please enter a valid MRP in the MRP field (for reverse)'); return; }
+      if(isNaN(gst) || gst <= 0){ alert('Please enter a valid GST rate'); return; }
+      const base = mrp / (1 + gst/100);
+      const gstAmt = mrp - base;
+      document.getElementById('tableGstRate').innerText = gst + '%';
+      document.getElementById('tableGstResult').innerText = toINR(base.toFixed(2));
+      document.getElementById('gstResultValue').innerText = 'Estimated Base Price: ' + toINR(base.toFixed(2)) + ' (' + toINR(gstAmt.toFixed(2)) + ' GST)';
+      gstBarChart.data.datasets[0].data = [ Number(base), Number(gstAmt), Number(mrp) ]; gstBarChart.update();
+    });
+
+    // ------------------ Localization ------------------
+    const I18N = {
+      en:{
+        siteTitle: "Digital Bharat Consumer Portal",
+        siteSubtitle: "Government of India — Consumer Assistance (Tax & GST)",
+        langLabel: "Language",
+        calc: "Calculate",
+        reset: "Reset"
+      },
+      hi:{
+        siteTitle: "डिजिटल भारत कंज्यूमर पोर्टल",
+        siteSubtitle: "भारत सरकार — उपभोक्ता सहायता (टैक्स और GST)",
+        langLabel: "भाषा",
+        calc: "निकालें",
+        reset: "रिसेट"
+      }
+    };
+    let LANG = 'en';
+    function applyLang(){
+      document.getElementById('siteTitle').innerText = I18N[LANG].siteTitle;
+      document.getElementById('siteSubtitle').innerText = I18N[LANG].siteSubtitle;
+      document.getElementById('langLabel').innerText = I18N[LANG].langLabel;
+      document.getElementById('calcTaxBtn').innerText = I18N[LANG].calc || 'Calculate';
+      document.getElementById('resetTaxBtn').innerText = I18N[LANG].reset || 'Reset';
+      document.getElementById('calcGstBtn').innerText = I18N[LANG].calc || 'Calculate MRP';
+      document.getElementById('reverseGstBtn').innerText = I18N[LANG].reset || 'Reverse MRP';
+    }
+    document.getElementById('btnEn').addEventListener('click', ()=>{ LANG='en'; applyLang(); });
+    document.getElementById('btnHi').addEventListener('click', ()=>{ LANG='hi'; applyLang(); });
+    applyLang();
+
+    // ------------------ Feedback: simple client-side handler ------------------
+    document.getElementById('feedbackForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // Basic validation
+      const name = document.getElementById('fbName').value.trim();
+      const msg = document.getElementById('fbMessage').value.trim();
+      if(!name || !msg){ alert('Please provide your name and feedback message.'); return; }
+      // Show thanks message and clear form (no backend in prototype)
+      document.getElementById('fbThanks').style.display = 'block';
+      this.reset();
+      setTimeout(()=>{ document.getElementById('fbThanks').style.display = 'none'; }, 5000);
+    });
+  </script>
+</body>
+</html>
