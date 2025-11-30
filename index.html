@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Bharat Consumer Portal</title>
+
+  <meta name="description" content="Digital Bharat Consumer Portal — Income tax & GST tools, charts, videos." />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+  <div class="emblem-wrap">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/120px-Emblem_of_India.svg.png" width="72" height="72">
+  </div>
+
+  <div style="width:72px;height:72px;display:flex;align-items:center;justify-content:center;">
+    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/46/Make_In_India.png/250px-Make_In_India.png" width="72" height="72">
+  </div>
+
+  <div class="title-wrap">
+    <h1 id="siteTitle">Digital Bharat Consumer Portal</h1>
+    <p class="subtitle" id="siteSubtitle">Government of India — Consumer Assistance (Tax & GST)</p>
+  </div>
+
+  <div class="controls">
+    <div class="small" id="langLabel">Language</div>
+    <button id="btnEn">English</button>
+    <button id="btnHi">हिन्दी</button>
+  </div>
+</header>
+
+<div class="govbar" id="govbarText">Bharat Sarkar | Government of India | भारत सरकार</div>
+
+<!-- CAROUSEL -->
+<div class="carousel">
+  <button class="prev">&#10094;</button>
+
+  <div class="carousel-track">
+    <div class="slide">
+      <a href="https://www.digitalindia.gov.in/" target="_blank">
+        <img src="https://img-cdn.publive.online/fit-in/640x430/filters:format(webp)/tice-news-prod/media/media_files/DTes40Of1vJWzE921tob.png">
+      </a>
+    </div>
+
+    <div class="slide">
+      <a href="https://www.startupindia.gov.in/" target="_blank">
+        <img src="https://aatmnirbharsena.org/blog/wp-content/uploads/2020/11/Startup-India-Scheme.jpg">
+      </a>
+    </div>
+
+    <div class="slide">
+      <a href="https://www.india.gov.in/" target="_blank">
+        <img src="https://currentaffairs.adda247.com/wp-content/uploads/multisite/sites/5/2023/07/10193851/scheme.jpg">
+      </a>
+    </div>
+  </div>
+
+  <button class="next">&#10095;</button>
+</div>
+
+
+<main>
+  <!-- INCOME TAX TOOL -->
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <h2 id="taxHeading">Income Tax — New Regime (Simplified)</h2>
+        <div class="small">No tax for income up to ₹12 lakh (after deductions)</div>
+      </div>
+      <div class="small" style="min-width:180px;text-align:right">Prototype — check official site for exact rules</div>
+    </div>
+
+    <label>Annual Income (₹)</label>
+    <input id="income" type="number" value="1000000">
+
+    <h3 style="margin-top:16px">Deductions (Optional)</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+      <div>
+        <label>Section 80C (₹)</label>
+        <input id="ded80C" type="number" value="0">
+      </div>
+      <div>
+        <label>Section 80D (₹)</label>
+        <input id="ded80D" type="number" value="0">
+      </div>
+      <div>
+        <label>Other Deductions (₹)</label>
+        <input id="dedOther" type="number" value="0">
+      </div>
+    </div>
+
+    <div class="small" style="margin-top:6px">
+      <strong>Total Deductions:</strong>
+      <span id="deductionTotal">₹0</span>
+    </div>
+
+    <label style="margin-top:12px">Cess (%)</label>
+    <input id="cessInput" type="number" value="0">
+
+    <div class="controls-row">
+      <button class="primary" id="calcTaxBtn">Calculate</button>
+      <button class="secondary" id="resetTaxBtn">Reset</button>
+      <div class="badge" id="effectiveBadge" style="margin-left:auto">Effective Rate: —</div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px">
+        <table class="table-modern">
+          <thead><tr><th>New Regime (2025)</th><th>Tax Payable</th></tr></thead>
+          <tbody>
+            <tr><td>Taxable Income</td><td id="taxableIncomeCell">—</td></tr>
+            <tr><td>Tax Payable</td><td id="taxCell">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="taxBar"></canvas>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- GST CALCULATOR -->
+  <section class="card">
+    <h2>GST → MRP Calculator</h2>
+    <div class="small">Choose category or enter custom GST rate.</div>
+
+    <label>Product Category</label>
+    <select id="category">
+      <option value="5">Essentials — 5%</option>
+      <option value="12">Services — 12%</option>
+      <option value="18">Electronics — 18%</option>
+      <option value="28">Luxury — 28%</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label>Base Price (₹)</label>
+    <input id="basePrice" type="number" value="120">
+
+    <label>MRP (Reverse Calc) (₹)</label>
+    <input id="mrpInput" type="number">
+
+    <label>GST Rate (%)</label>
+    <input id="gstRate" type="number" value="5">
+
+    <div class="controls-row">
+      <button class="primary" id="calcGstBtn">Calculate MRP</button>
+      <button class="secondary" id="reverseGstBtn">Reverse</button>
+      <div class="badge" id="gstBadge">Category Rate</div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px">
+        <table class="table-modern">
+          <thead><tr><th>Category</th><th>Examples</th><th>GST%</th></tr></thead>
+          <tbody>
+            <tr><td>Essentials</td><td>Food, medicines</td><td>5%</td></tr>
+            <tr><td>Services</td><td>Hotel, repair</td><td>12%</td></tr>
+            <tr><td>Electronics</td><td>Phones, TV</td><td>18%</td></tr>
+            <tr><td>Luxury</td><td>Cars, perfumes</td><td>28%</td></tr>
+          </tbody>
+        </table>
+
+        <div class="result small" id="gstResultText">Select a category and Calculate</div>
+        <div id="gstResultValue" style="margin-top:8px;font-weight:700"></div>
+      </div>
+
+      <div style="width:420px">
+        <div class="chart-box">
+          <canvas id="gstBarChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- VIDEOS -->
+  <section class="card">
+    <h2>Videos & Explain</h2>
+
+    <div class="video-container">
+      <a class="video-card" href="https://www.youtube.com/watch?v=MQpbxF_RngI" target="_blank">
+        <img src="https://img.youtube.com/vi/MQpbxF_RngI/hqdefault.jpg">
+        <p>Income Tax Explained Simply</p>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=-VI5PTPq6Z0" target="_blank">
+        <img src="https://img.youtube.com/vi/-VI5PTPq6Z0/hqdefault.jpg">
+        <p>Digital India Initiative Overview</p>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=SNpjZ_wW7lQ" target="_blank">
+        <img src="https://img.youtube.com/vi/SNpjZ_wW7lQ/hqdefault.jpg">
+        <p>Consumer Right Awareness</p>
+      </a>
+    </div>
+
+    <h3 style="margin-top:16px">India Economy & Participation</h3>
+    <div class="charts-row">
+      <div class="chart-box">
+        <canvas id="economyImpact"></canvas>
+      </div>
+      <div class="chart-box">
+        <canvas id="participationBar"></canvas>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SIDEBAR -->
+  <aside class="card">
+    <h2>Tax Slabs & GST Info</h2>
+
+    <strong>Old Regime</strong>
+    <table class="small" style="width:100%;margin-top:8px">
+      <tr><td>Up to ₹2.5L</td><td>0%</td></tr>
+      <tr><td>2.5L – 5L</td><td>5%</td></tr>
+      <tr><td>5L – 10L</td><td>20%</td></tr>
+      <tr><td>Above 10L</td><td>30%</td></tr>
+    </table>
+
+    <strong style="display:block;margin-top:12px">New Regime</strong>
+    <table class="small" style="width:100%;margin-top:8px">
+      <tr><td>Up to ₹3L</td><td>0%</td></tr>
+      <tr><td>3L – 6L</td><td>5%</td></tr>
+      <tr><td>6L – 9L</td><td>10%</td></tr>
+      <tr><td>9L – 12L</td><td>15%</td></tr>
+      <tr><td>12L – 15L</td><td>20%</td></tr>
+      <tr><td>Above 15L</td><td>30%</td></tr>
+    </table>
+
+    <h3 style="margin-top:12px">Useful Links</h3>
+    <div class="links-dark">
+      <a href="https://www.incometax.gov.in/" target="_blank">Income Tax</a>
+      <a href="https://www.gst.gov.in/" target="_blank">GST Portal</a>
+      <a href="https://www.mygov.in/" target="_blank">MyGov</a>
+      <a href="https://www.digitalindia.gov.in/" target="_blank">Digital India</a>
+    </div>
+  </aside>
+
+
+  <!-- FEEDBACK -->
+  <section class="card" style="grid-column:1/-1">
+    <h2>Feedback & Suggestions</h2>
+
+    <form id="feedbackForm">
+      <label>Name</label>
+      <input type="text" id="fbName">
+
+      <label>Email (optional)</label>
+      <input type="text" id="fbEmail">
+
+      <label>Your Feedback</label>
+      <textarea id="fbMessage"></textarea>
+
+      <div class="controls-row">
+        <button class="primary" type="submit">Submit</button>
+        <button class="secondary" type="reset">Clear</button>
+      </div>
+    </form>
+
+    <div id="fbThanks" class="small" style="display:none;color:green;font-weight:700;margin-top:8px">
+      Thank you for your feedback!
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 Digital Bharat Consumer Portal — Built by Alok Kumar Bhadani
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
